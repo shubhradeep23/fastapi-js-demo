@@ -1,0 +1,211 @@
+{
+  "name": "Rocket Control System n8n Workflows",
+  "description": "Example n8n workflows for interacting with the Rocket Control System MCP Server",
+  "workflows": {
+    "launch_rocket": {
+      "name": "Launch Rocket",
+      "nodes": [
+        {
+          "name": "Launch Rocket",
+          "type": "n8n-nodes-base.httpRequest",
+          "parameters": {
+            "method": "POST",
+            "url": "http://your-mcp-server-ec2-ip:8001/jsonrpc",
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "tools/call",
+              "params": {
+                "name": "launch_rocket",
+                "arguments": {}
+              }
+            }
+          }
+        }
+      ]
+    },
+    "deploy_payload": {
+      "name": "Deploy Payload",
+      "nodes": [
+        {
+          "name": "Deploy Payload",
+          "type": "n8n-nodes-base.httpRequest",
+          "parameters": {
+            "method": "POST",
+            "url": "http://your-mcp-server-ec2-ip:8001/jsonrpc",
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "tools/call",
+              "params": {
+                "name": "deploy_payload",
+                "arguments": {}
+              }
+            }
+          }
+        }
+      ]
+    },
+    "run_diagnostics": {
+      "name": "Run Satellite Diagnostics",
+      "nodes": [
+        {
+          "name": "Run Diagnostics",
+          "type": "n8n-nodes-base.httpRequest",
+          "parameters": {
+            "method": "POST",
+            "url": "http://your-mcp-server-ec2-ip:8001/jsonrpc",
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "tools/call",
+              "params": {
+                "name": "run_diagnostics",
+                "arguments": {}
+              }
+            }
+          }
+        }
+      ]
+    },
+    "get_status": {
+      "name": "Get System Status",
+      "nodes": [
+        {
+          "name": "Get Status",
+          "type": "n8n-nodes-base.httpRequest",
+          "parameters": {
+            "method": "POST",
+            "url": "http://your-mcp-server-ec2-ip:8001/jsonrpc",
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "tools/call",
+              "params": {
+                "name": "get_system_status",
+                "arguments": {}
+              }
+            }
+          }
+        }
+      ]
+    },
+    "complete_mission": {
+      "name": "Complete Mission Sequence",
+      "nodes": [
+        {
+          "name": "Get Initial Status",
+          "type": "n8n-nodes-base.httpRequest",
+          "parameters": {
+            "method": "POST",
+            "url": "http://your-mcp-server-ec2-ip:8001/jsonrpc",
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "tools/call",
+              "params": {
+                "name": "get_system_status",
+                "arguments": {}
+              }
+            }
+          }
+        },
+        {
+          "name": "Launch Rocket",
+          "type": "n8n-nodes-base.httpRequest",
+          "parameters": {
+            "method": "POST",
+            "url": "http://your-mcp-server-ec2-ip:8001/jsonrpc",
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "jsonrpc": "2.0",
+              "id": 2,
+              "method": "tools/call",
+              "params": {
+                "name": "launch_rocket",
+                "arguments": {}
+              }
+            }
+          }
+        },
+        {
+          "name": "Deploy Payload",
+          "type": "n8n-nodes-base.httpRequest",
+          "parameters": {
+            "method": "POST",
+            "url": "http://your-mcp-server-ec2-ip:8001/jsonrpc",
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "jsonrpc": "2.0",
+              "id": 3,
+              "method": "tools/call",
+              "params": {
+                "name": "deploy_payload",
+                "arguments": {}
+              }
+            }
+          }
+        },
+        {
+          "name": "Run Diagnostics",
+          "type": "n8n-nodes-base.httpRequest",
+          "parameters": {
+            "method": "POST",
+            "url": "http://your-mcp-server-ec2-ip:8001/jsonrpc",
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "jsonrpc": "2.0",
+              "id": 4,
+              "method": "tools/call",
+              "params": {
+                "name": "run_diagnostics",
+                "arguments": {}
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Final Status",
+          "type": "n8n-nodes-base.httpRequest",
+          "parameters": {
+            "method": "POST",
+            "url": "http://your-mcp-server-ec2-ip:8001/jsonrpc",
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "jsonrpc": "2.0",
+              "id": 5,
+              "method": "tools/call",
+              "params": {
+                "name": "get_system_status",
+                "arguments": {}
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

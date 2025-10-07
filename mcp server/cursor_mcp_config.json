@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "rocket-control": {
+      "command": "python3",
+      "args": [
+        "/path/to/mcp server/rocket_mcp_server.py",
+        "--backend-url", 
+        "http://your-backend-ec2-ip:8000",
+        "--port",
+        "8001"
+      ],
+      "env": {
+        "PYTHONPATH": "/path/to/mcp server"
+      }
+    }
+  }
+}
