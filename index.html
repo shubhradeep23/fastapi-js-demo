@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rocket Control System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="title">🚀 ROCKET CONTROL SYSTEM 🚀</h1>
+            <p class="subtitle">Mission Control Dashboard</p>
+        </header>
+
+        <div class="control-panel">
+            <div class="control-section">
+                <div class="status-label" id="rocket-status">
+                    <span class="status-text">Rocket ready for launch</span>
+                </div>
+                <button class="control-button rocket-btn" id="launch-rocket-btn">
+                    LAUNCH ROCKET
+                </button>
+            </div>
+
+            <div class="control-section">
+                <div class="status-label" id="payload-status">
+                    <span class="status-text">Payload yet to be deployed</span>
+                </div>
+                <button class="control-button payload-btn disabled" id="deploy-payload-btn" disabled>
+                    DEPLOY PAYLOAD
+                </button>
+            </div>
+
+            <div class="control-section">
+                <div class="status-label" id="diagnostics-status">
+                    <span class="status-text">Satellite Diagnostics</span>
+                </div>
+                <button class="control-button diagnostics-btn" id="satellite-diagnostics-btn">
+                    SATELLITE DIAGNOSTICS
+                </button>
+            </div>
+        </div>
+
+        <div class="mission-status">
+            <h3>Mission Status</h3>
+            <div class="status-grid">
+                <div class="status-item">
+                    <span class="status-indicator" id="rocket-indicator"></span>
+                    <span>Rocket Status</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-indicator" id="payload-indicator"></span>
+                    <span>Payload Status</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-indicator" id="diagnostics-indicator"></span>
+                    <span>Diagnostics Status</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="log-panel">
+            <h3>Mission Log</h3>
+            <div class="log-container" id="log-container">
+                <div class="log-entry">System initialized. Ready for mission control.</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
