@@ -49,4 +49,4 @@ echo "🛑 Press Ctrl+C to stop the server"
 echo
 echo "=================================================="
 
-python3 start_mcp_server.py
+python3 start_simple_server.py

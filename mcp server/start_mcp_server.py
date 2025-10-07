@@ -3,7 +3,6 @@
 Startup script for Rocket Control System MCP Server
 """
 
-import asyncio
 import logging
 import sys
 from pathlib import Path
@@ -25,7 +24,7 @@ def setup_logging(config):
         ]
     )
 
-async def main():
+def main():
     """Main startup function."""
     print("🚀 Rocket Control System MCP Server")
     print("=" * 50)
@@ -47,7 +46,7 @@ async def main():
     try:
         # Create and run server
         server = RocketMCPServer(backend_url=config["backend_url"])
-        await server.run_server(
+        server.run_server(
             host=config["server_host"],
             port=config["server_port"]
         )
@@ -60,4 +59,4 @@ async def main():
         sys.exit(1)
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()

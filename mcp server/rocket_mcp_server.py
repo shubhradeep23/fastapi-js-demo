@@ -252,22 +252,26 @@ class RocketMCPServer:
                 "error": str(e)
             }
     
-    async def run_server(self, host: str = "0.0.0.0", port: int = 8001):
+    def run_server(self, host: str = "0.0.0.0", port: int = 8001):
         """Run the MCP server with HTTP transport."""
         logger.info(f"Starting Rocket Control MCP Server on {host}:{port}")
         logger.info(f"Backend URL: {self.backend_url}")
         
-        # Perform health check
-        health = await self.health_check()
-        if health["status"] == "healthy":
-            logger.info("✅ Backend is accessible")
-        else:
-            logger.warning(f"⚠️ Backend may not be accessible: {health.get('error', 'Unknown error')}")
+        # Perform health check synchronously
+        try:
+            import asyncio
+            health = asyncio.run(self.health_check())
+            if health["status"] == "healthy":
+                logger.info("✅ Backend is accessible")
+            else:
+                logger.warning(f"⚠️ Backend may not be accessible: {health.get('error', 'Unknown error')}")
+        except Exception as e:
+            logger.warning(f"⚠️ Could not check backend health: {e}")
         
-        # Start the server
-        await self.mcp.run(transport="http", host=host, port=port)
+        # Start the server using the proper event loop
+        self.mcp.run(transport="http", host=host, port=port)
 
-async def main():
+def main():
     """Main entry point"""
     import argparse
     
@@ -282,7 +286,7 @@ async def main():
     args = parser.parse_args()
     
     server = RocketMCPServer(backend_url=args.backend_url)
-    await server.run_server(host=args.host, port=args.port)
+    server.run_server(host=args.host, port=args.port)
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()
