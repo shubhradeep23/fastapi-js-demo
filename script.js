@@ -1,5 +1,17 @@
-// API Configuration
-const API_BASE_URL = 'http://localhost:8000';
+// API Configuration - Auto-detect the correct API URL
+const API_BASE_URL = (() => {
+    // Check if config file specifies a URL
+    if (typeof CONFIG !== 'undefined' && CONFIG.API_BASE_URL) {
+        return CONFIG.API_BASE_URL;
+    }
+    
+    // If we're accessing the page via HTTP/HTTPS (like on EC2), use the same host
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        return `${window.location.protocol}//${window.location.hostname}:8000`;
+    }
+    // If accessing via file:// (local development), use localhost
+    return 'http://localhost:8000';
+})();
 
 // DOM Elements
 const elements = {
@@ -186,14 +198,15 @@ elements.satelliteDiagnosticsBtn.addEventListener('click', handleSatelliteDiagno
 // Initialize application
 async function initializeApp() {
     addLogEntry('Rocket Control System initialized', 'info');
-    addLogEntry('Connecting to mission control...', 'info');
+    addLogEntry(`Connecting to mission control at: ${API_BASE_URL}`, 'info');
     
     try {
         await fetchCurrentStatus();
         addLogEntry('Connected to mission control. All systems ready.', 'success');
     } catch (error) {
         addLogEntry('Warning: Could not connect to mission control. Some features may be unavailable.', 'error');
-        addLogEntry('Make sure the FastAPI server is running on http://localhost:8000', 'error');
+        addLogEntry(`Make sure the FastAPI server is running on ${API_BASE_URL}`, 'error');
+        addLogEntry('Check EC2 security groups allow inbound traffic on port 8000', 'error');
     }
 }
 
@@ -267,9 +280,10 @@ function checkConnectionStatus() {
                 document.body.classList.add('disconnected');
             }
         })
-        .catch(() => {
+        .catch((error) => {
             document.body.classList.remove('connected');
             document.body.classList.add('disconnected');
+            console.log('Connection check failed:', error);
         });
 }
 
