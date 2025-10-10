@@ -5,8 +5,13 @@ const API_BASE_URL = (() => {
         return CONFIG.API_BASE_URL;
     }
     
-    // If we're accessing the page via HTTP/HTTPS (like on EC2), use the same host
+    // If we're accessing the page via HTTP/HTTPS (like on EC2)
     if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        // Check if we're accessing from the same machine (localhost or 127.0.0.1)
+        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+            return 'http://localhost:8000';
+        }
+        // If accessing from external IP, use the same host
         return `${window.location.protocol}//${window.location.hostname}:8000`;
     }
     // If accessing via file:// (local development), use localhost
@@ -198,6 +203,9 @@ elements.satelliteDiagnosticsBtn.addEventListener('click', handleSatelliteDiagno
 // Initialize application
 async function initializeApp() {
     addLogEntry('Rocket Control System initialized', 'info');
+    addLogEntry(`Current URL: ${window.location.href}`, 'info');
+    addLogEntry(`Hostname: ${window.location.hostname}`, 'info');
+    addLogEntry(`Protocol: ${window.location.protocol}`, 'info');
     addLogEntry(`Connecting to mission control at: ${API_BASE_URL}`, 'info');
     
     try {
@@ -207,6 +215,7 @@ async function initializeApp() {
         addLogEntry('Warning: Could not connect to mission control. Some features may be unavailable.', 'error');
         addLogEntry(`Make sure the FastAPI server is running on ${API_BASE_URL}`, 'error');
         addLogEntry('Check EC2 security groups allow inbound traffic on port 8000', 'error');
+        addLogEntry(`Error details: ${error.message}`, 'error');
     }
 }
 

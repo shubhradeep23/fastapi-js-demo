@@ -5,6 +5,7 @@ const CONFIG = {
     // API Configuration
     // Set this to your EC2 instance's public IP or domain name
     // Example: 'http://your-ec2-ip:8000' or 'http://your-domain.com:8000'
+    // For same-machine deployment, use 'http://localhost:8000'
     API_BASE_URL: null, // null = auto-detect, or set a specific URL
     
     // Connection settings
